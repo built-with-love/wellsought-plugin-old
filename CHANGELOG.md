@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 (December 2026)
+- Choose how scout matches are filtered, grouped and sorted, in `/setup` or any time by saying "change my scout view".
+- Filter by posting age, unread descriptions, missing pay and picks per day. Group by posting age, score, company or role level. Sort by newest, score or pay.
+- Scouted tab shows when each job was first posted. Reposts keep their original date.
+- A job only counts as a match once its full description has been read. Likely ones that couldn't be read go to a new To Check tab.
+- Fixed: settings docs and scout logs from JobSearch OS weren't found after the rename.
+
 ## 0.7.0 (December 2026)
 - JobSearch OS is now Wellsought, at github.com/built-with-love/wellsought-plugin. Commands, settings and trackers stay the same.
 - Settings doc is now `Wellsought Settings` and the scout log `Wellsought Scout Log`. Older `JobSearch OS` docs are still found, with an offer to rename them.

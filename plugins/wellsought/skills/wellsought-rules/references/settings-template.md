@@ -31,6 +31,13 @@ SCOUT
 - Fit threshold: [7] out of 10
 - Schedule: [twice a day at 7am and 3pm / once a day at 7am / weekdays at 7am / only when I ask]
 - Matches go to: the Scouted tab in the tracker
+- Scout view, posting age: [newest first, older as backups / only the last 48 hours / only the last 7 days / any age]
+- Scout view, older backups: [any match at the threshold / only 1 point above it]
+- Scout view, unread descriptions: [separate To Check tab / leave out]
+- Scout view, pay not shown: [keep and mark / leave out]
+- Scout view, picks per day: [5 / 3 / 10 / no limit]
+- Scout view, group by: [posting age / score / company / role level / no groups]
+- Scout view, sort by: [newest posted / highest score / highest pay]
 - Scout log: Wellsought Scout Log (Google Doc in the year folder)
 
 DRIVE

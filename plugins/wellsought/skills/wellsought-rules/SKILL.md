@@ -7,7 +7,7 @@ description: >
   "what's the status of my applications", or before running any other Wellsought skill
   (setup, run, apply, prep, thanks). It holds the standing rules and how to load the user's settings.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Wellsought: standing rules
@@ -18,11 +18,11 @@ Wellsought is a human-in-the-loop job search workflow. Claude drafts, files, tra
 
 Every Wellsought task depends on the user's own details. Load them before doing anything else:
 
-1. If the conversation or Project instructions already contain a "Wellsought settings" or "Wellsought settings" block, use it.
-2. Otherwise, search Google Drive for a Google Doc whose title contains `Wellsought Settings` and read it. If there is none, look for one titled `Wellsought Settings` (the plugin's former name), use it, and offer once to rename it to `Wellsought Settings`.
+1. If the conversation or Project instructions already contain a "Wellsought settings" or "JobSearch OS settings" block, use it.
+2. Otherwise, search Google Drive for a Google Doc whose title contains `Wellsought Settings` and read it. If there is none, look for one titled `JobSearch OS Settings` (the plugin's former name), use it, and offer once to rename it to `Wellsought Settings`.
 3. If neither exists, stop and tell the user to run the setup skill (`/setup`) first. Do not guess any ID, label or rule.
 
-The settings hold: name, target roles and level, locations, pay floor, search email or alias, portfolio and LinkedIn links, Gmail label name, Drive year folder ID, tracker Sheet ID, status list, ghosted window in days, file naming patterns, cover letter header and writing rules, banned words, claims the user won't make, mock interview lengths, thank-you and review timing, approval boundaries, and working style. See `references/settings-template.md` for the exact layout.
+The settings hold: name, target roles and level, locations, pay floor, search email or alias, portfolio and LinkedIn links, Gmail label name, Drive year folder ID, tracker Sheet ID, status list, ghosted window in days, scout threshold and view, file naming patterns, cover letter header and writing rules, banned words, claims the user won't make, mock interview lengths, thank-you and review timing, approval boundaries, and working style. See `references/settings-template.md` for the exact layout.
 
 If a setting a task needs is still a placeholder (for example, the tracker Sheet ID before the tracker exists), say which one is missing and how to fill it, then stop that part of the task.
 

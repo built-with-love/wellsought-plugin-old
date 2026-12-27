@@ -5,7 +5,7 @@ description: >
   "compare my offers", "should I take this offer", "help me negotiate", "counter this offer",
   "when is my offer deadline", "accept the offer", "decline the offer", or shares an offer letter.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Offers: capture, compare, negotiate, decide

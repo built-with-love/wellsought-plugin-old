@@ -16,7 +16,7 @@ Wellsought runs your job search with Claude and the Google apps you already use.
 | `/setup` | Interviews you one question at a time, saves your settings as a "Wellsought Settings" Google Doc, and builds your tracker Google Sheet with a Dashboard and Legend |
 | `/run` | Sweeps your Gmail job label and calendar, updates the tracker in place, flags likely ghosted applications, and lists anything it couldn't classify |
 | `/apply` | Archives the job description (referrals too, with the referrer's name and contact details logged in the tracker), checks fit, recommends and tailors a resume, drafts or reviews your cover letter, and updates the tracker after you apply |
-| `/scout` | Reviews new job-alert emails, reads the postings, scores each 1 to 10 against your settings, lists the ones at or above your threshold (default 7) and adds them to a Scouted tab in your tracker. `/setup` can schedule it (default twice a day, 7am and 3pm). Never applies for you. |
+| `/scout` | Reviews new job-alert emails, reads the postings, scores each 1 to 10 against your settings, adds the ones at or above your threshold (default 7) to a Scouted tab in your tracker. You choose how matches are filtered, grouped and sorted. `/setup` can schedule it (default twice a day, 7am and 3pm). Never applies for you. |
 | `/prep` | Builds an interview prep brief as a Google Doc and adds a mock interview block to your calendar |
 | `/offer` | Captures an offer's terms in an Offers tab, puts the decision deadline on your calendar, compares offers against your ranked priorities, and drafts negotiation talking points and a counter for you to send. Never accepts, declines or sends for you. |
 | `/thanks` | Drafts one thank-you email per interviewer in Gmail and adds a 20-minute review block |
@@ -31,6 +31,22 @@ Wellsought runs your job search with Claude and the Google apps you already use.
 5. Optional: type `/scout` to review new job alerts. If you chose a scout schedule during `/setup`, it runs on its own; matches land on the Scouted tab with status New.
 
 Your settings live in the "Wellsought Settings" Google Doc in your Drive year folder. Edit it any time, or run `/setup` again.
+
+### Choose how you see your matches
+
+`/setup` asks how you want scout matches shown. Take the recommended view, or choose your own:
+
+| | Choices (recommended first) |
+| --- | --- |
+| **Filter by posting age** | Newest first with older ones as backups, only the last 48 hours, only the last 7 days, any age |
+| **Filter older backups** | Any match at your threshold, or only those a point above it |
+| **Filter unread descriptions** | Keep them on a separate To Check tab, or leave them out |
+| **Filter jobs with no pay shown** | Keep and mark them, or leave them out |
+| **Picks per day** | 5, 3, 10, no limit |
+| **Group by** | Posting age, score, company, role level, no groups |
+| **Sort by** | Newest posted, highest score, highest pay |
+
+Change it any time: say "change my scout view", or just "group my matches by company" or "sort by pay". For a one-time look, ask something like "show me matches from the last 48 hours, highest pay first"; your saved view stays the same. Every report says how many matches your filters hid.
 
 ### Scout notifications
 

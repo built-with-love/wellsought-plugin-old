@@ -27,12 +27,21 @@ Optional columns, offered one at a time in this order:
 ## Scouted tab
 
 Holds `/scout` matches, kept apart from applications so they never count in the Dashboard's application numbers. Columns, in this order:
-Date Found, Company, Role, Score (of 10), Why It Fits, Main Gap, Link, Source, JD Reviewed?, Status, Notes
+Date Found, Company, Role, Score (of 10), Why It Fits, Main Gap, Link, Source, JD Reviewed?, Status, Notes, Date Posted, Pay Top, Group
 
-- Date Found is a date (yyyy-mm-dd). Score is a whole number.
+- Date Found and Date Posted are dates (yyyy-mm-dd). Date Posted is when the job was first posted, blank if not found. Pay Top is a number formatted as currency: the top of the range for the user's location. Group is filled by `/scout` from the user's scout view. Score is a whole number.
 - JD Reviewed? is a Yes or No dropdown.
 - Status is a dropdown: New, Applied, Passed. `/scout` adds rows as New. The user, `/apply` or `/run` sets Applied; the user sets Passed.
 - Freeze the header row and wrap Why It Fits and Main Gap.
+- Users may add or move columns. Skills find columns by header name.
+
+## To Check tab
+
+Holds likely matches whose full description `/scout` couldn't read. Columns, in this order:
+Date Found, Date Posted, Company, Role, Likely Score, Why It Might Fit, What Couldn't Be Confirmed, Link, Source, Status, Notes
+
+- Status is a dropdown: New, Applied, Passed, Moved, Below threshold.
+- Freeze the header row. These rows don't count in the Dashboard.
 
 ## Offers tab
 
@@ -64,6 +73,8 @@ Live formulas (no pasted values). Use open-ended ranges, for example `'Applicati
 A color key with one color per status in the settings. Suggested: pink or red for Rejected, blue for Interviewed, green for Interviewing, gold for Offer, Accepted and Declined Offer, light gray or white for Applied. Apply the colors to rows by status with conditional formatting.
 
 ## Upgrading an older tracker
+
+Trackers built before version 0.8.0 lack the Date Posted, Pay Top and Group columns on the Scouted tab, and the To Check tab. When `/scout` first needs them and the user is present, ask once, then add the missing columns after the last existing column and add the tab. Existing rows keep blank dates; don't look up old postings.
 
 Trackers built before version 0.5.0 may have no Scouted tab, and trackers built before 0.6.0 no Offers tab. Trackers built before 0.6.1 may lack the Offer Date and Offer Details columns and the Accepted and Declined Offer statuses; when `/offer` first needs them, ask once, then add the columns at the end of the Applications tab, add the statuses to the settings and the Status dropdown, and add their rows to the Dashboard status breakdown. Their Dashboard formulas may also stop at a fixed row. When `/scout` first needs the Scouted tab, or `/offer` the Offers tab, ask the user once whether to add it and its Dashboard block. If the Dashboard ranges stop at a fixed row, offer to extend them to open-ended ranges. After any change, read the Dashboard back and confirm the existing numbers did not change.
 

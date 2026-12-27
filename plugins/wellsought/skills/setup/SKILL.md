@@ -5,7 +5,7 @@ description: >
   "configure my job search", "start my job search setup", "build my job tracker",
   or wants to create or change their Wellsought settings, tracker sheet or Drive folders.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Set up Wellsought
@@ -24,7 +24,7 @@ Interview the user, save their settings, and build the tracker. Read the `wellso
 ## Before starting
 
 1. Check that the Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets connectors are available. If any are missing, list them, tell the user to connect them in Claude's connector settings and switch them on for this chat, and stop.
-2. Search Drive for an existing `Wellsought Settings` doc. If one exists, read it and ask whether the user wants to update it or start over (*Choices*: Update my settings (Recommended), Start over).
+2. Search Drive for an existing `Wellsought Settings` doc (or `JobSearch OS Settings`, the former name). If one exists, read it and ask whether the user wants to update it or start over (*Choices*: Update my settings (Recommended), Start over).
 3. Look up the user's Gmail labels. If one looks like a job label (for example contains "job"), ask the user to confirm it. If none exists, explain that Claude can create the label, but the Gmail filter that applies it has to be made in Gmail by the user (Settings, then Filters, or the sliders icon in the search bar), and offer to create the label.
 4. In a separate message, look up Drive folders named for the current year. If one fits, ask the user to confirm it. If none exists, offer to create it with `Rejected` and `Inactive` subfolders.
 
@@ -56,6 +56,7 @@ Then state, without asking, that syncs run only when the user says "Run".
 Scouting
 - Job alert sources. *Look up*: senders of job-alert emails in the last 30 days across all the user's addresses. *Choices*: All the sources found (Recommended, and list them); The found sources plus LinkedIn, Indeed and Glassdoor if any are missing; Let me pick. If nothing is found, recommend LinkedIn, Indeed and Glassdoor job alerts, and suggest the user turn on alerts there for their target roles.
 - Fit threshold for `/scout`. *Choices*: 7 out of 10 (Recommended), 6, 8.
+- Scout view: how matches are filtered, grouped and sorted. Follow "Choosing or changing the view" in `../scout/references/scout-view.md`. It starts with one question, and most users can take the recommended view.
 - When to scout. *Choices*: Twice a day, morning and mid-afternoon (Recommended); Once a day in the morning; Weekdays only, morning; Only when I ask.
 - Scout times, only if the user chose a schedule. *Choices* in the user's time zone: 7am and 3pm (Recommended for twice a day), 8am and 4pm, Custom. For once a day: 7am (Recommended), 8am, Custom.
 
@@ -97,9 +98,9 @@ Every job description is archived, including referrals. Do not ask about skippin
 
 ## Build the tracker
 
-1. Explain that the tracker always includes the core columns from `references/tracker-spec.md`, including Referral Contact, a Scouted tab for `/scout` matches, and an Offers tab for `/offer`.
+1. Explain that the tracker always includes the core columns from `references/tracker-spec.md`, including Referral Contact, a Scouted tab for `/scout` matches, a To Check tab for postings `/scout` couldn't read, and an Offers tab for `/offer`.
 2. Offer the optional columns one at a time, each as a tappable Yes or No question, in the order listed in the spec. Before the first one, tell the user they can answer "all" or "none" to settle the rest at once. Keep the running tally for this part too.
-3. Create a Google Sheet named `[Year]_Job_Applications` in the year folder with five tabs: Applications, Scouted, Offers, Dashboard and Legend. Follow `references/tracker-spec.md`. Use open-ended ranges in every Dashboard formula so new rows are always counted.
+3. Create a Google Sheet named `[Year]_Job_Applications` in the year folder with six tabs: Applications, Scouted, To Check, Offers, Dashboard and Legend. Leave out To Check if the user's scout view leaves out unread descriptions. Follow `references/tracker-spec.md`. Use open-ended ranges in every Dashboard formula so new rows are always counted.
 4. Read the sheet back and confirm the Dashboard formulas calculate.
 5. Write the new Sheet ID into the settings doc, replacing the placeholder, and read it back.
 6. Set up scouting if the user chose a schedule. If this client can create scheduled tasks, create one per scout time: a recurring task in the user's time zone whose prompt says to run the Wellsought `/scout` skill, with push notifications on. Set it a few minutes before the hour, because runs at the top of the hour can be delayed, and tell the user the exact times. Remind them that notifications only arrive if they're allowed for the Claude app on their phone or computer. If scheduled tasks aren't available here, tell the user how to add one in Claude that runs `/scout` at their chosen times, and that they can type `/scout` any time.
