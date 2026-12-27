@@ -5,6 +5,7 @@
 - Filter by posting age, unread descriptions, missing pay and picks per day. Group by posting age, score, company or role level. Sort by newest, score or pay.
 - Scouted tab shows when each job was first posted. Reposts keep their original date.
 - A job only counts as a match once its full description has been read. Likely ones that couldn't be read go to a new To Check tab.
+- New icon to match the website.
 - Fixed: settings docs and scout logs from JobSearch OS weren't found after the rename.
 
 ## 0.7.0 (December 2026)
